@@ -23,7 +23,15 @@ fi
 echo '  Downloading the game...'
 rm -rf "$HOME_DIR.new"
 mkdir -p "$HOME_DIR.new"
-curl -fsSL "$PACKAGE" | tar -xz -C "$HOME_DIR.new"
+# Right after an update, GitHub can answer "not found" for a few minutes, so keep trying before giving up.
+tries=0
+until curl -fsSL "$PACKAGE" -o "$HOME_DIR.new/package.tgz" 2>/dev/null; do
+  tries=$((tries + 1))
+  [ "$tries" -lt "${WILDPILE_TRIES:-20}" ] || fail 'The download is not ready. Check the internet connection, or paste the line again in five minutes.'
+  [ "$tries" -gt 1 ] || echo '  Not ready yet. Trying again for up to five minutes, please wait...'
+  sleep "${WILDPILE_WAIT:-15}"
+done
+tar -xzf "$HOME_DIR.new/package.tgz" -C "$HOME_DIR.new"
 [ -f "$HOME_DIR.new/server.js" ] || fail 'The download was not complete. Paste the line again.'
 # Saved rooms move along, and the old version stays until the new one is complete.
 [ -d "$HOME_DIR/.data" ] && mv "$HOME_DIR/.data" "$HOME_DIR.new/.data"

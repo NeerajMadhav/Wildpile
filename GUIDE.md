@@ -297,6 +297,7 @@ Online play on that PC still needs `cloudflared`; the launcher offers to install
 | Problem | What to do |
 |---|---|
 | Termux says "Process completed (signal 9)" | Android closed it to save memory. Close other apps, set Termux's battery use to unrestricted, and type `wildpile` again |
+| Termux says "error: 404" | A new version was being put online. Wait five minutes and paste the line again |
 | The line for Termux shows an error | Check the internet and paste it again. Use Termux from F-Droid, not Google Play |
 | Friends open `localhost` and nothing happens | `localhost` only works on the host. Friends use the QR code, or the address under **Friends** in the host's window |
 | The host phone finds no network, but its hotspot is on | On a friend's phone, open the details of that Wi-Fi. Add `:4321` to the address called **Gateway** or **Router** and open it, such as `192.168.43.1:4321` |
