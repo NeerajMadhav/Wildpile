@@ -1,0 +1,29 @@
+# After every push to main: tests the game, builds it, and offers it as the download that phone.sh uses.
+name: Phone download
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write # Needed to add the file to a release.
+concurrency:
+  group: phone-download
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - run: npm run build:phone
+      - name: Offer the download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view phone >/dev/null 2>&1 || gh release create phone --latest --title "Wildpile for phones" --notes "The newest version, used by phone.sh. See the README."
+          gh release upload phone dist/wildpile-phone.tgz --clobber

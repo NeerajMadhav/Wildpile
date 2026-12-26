@@ -1,0 +1,14 @@
+# Runs Wildpile on Render's free plan, for playing online without any computer or phone as the host.
+# The button in README.md uses this file. Render tells the game its own address, so there is nothing to fill in.
+services:
+  - type: web
+    name: wildpile
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build:export
+    startCommand: node server.js --static
+    healthCheckPath: /healthz
+    autoDeployTrigger: "off" # A new version would interrupt running games.
+    envVars:
+      - key: NODE_VERSION
+        value: "24"

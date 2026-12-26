@@ -1,0 +1,36 @@
+{
+  "name": "wildpile",
+  "version": "0.1.0",
+  "description": "A real-time card game for 2 to 15 friends where you make the rules. Plays in the browser, offline on the same Wi-Fi or online.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "node server.js --dev",
+    "build": "next build",
+    "build:export": "node scripts/build-export.js",
+    "start": "node server.js",
+    "play": "node scripts/setup.js && node server.js --open",
+    "play:online": "node scripts/setup.js && node server.js --share --open",
+    "start:export": "node server.js --static",
+    "build:phone": "npm run build:export && node scripts/build-phone.js",
+    "build:windows": "npm run build:export && node scripts/build-windows.js",
+    "test": "node --test \"test/engine/*.test.js\" \"test/client/*.test.js\" \"test/server/*.test.js\"",
+    "test:sim": "node scripts/simulate.js",
+    "test:e2e": "playwright test",
+    "test:all": "npm test && npm run test:sim && npm run test:e2e"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "qrcode": "1.5.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "ws": "8.23.4"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1"
+  }
+}

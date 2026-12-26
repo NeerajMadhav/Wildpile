@@ -1,0 +1,58 @@
+/*
+ * Original card look: solid colour, one bold shape per colour with the value inside, and a corner tab.
+ * Each colour has its own quiet pattern. Action cards add a word strip, power cards also a dark face with four colours.
+ */
+.card {
+  --w: 76px; position: relative; flex: none; display: grid; place-items: center; width: var(--w); height: calc(var(--w) * 1.48); padding: 0;
+  border: 3px solid #fff; border-radius: calc(var(--w) * 0.15); background: var(--c); color: #fff; font-weight: 850; line-height: 1; user-select: none; -webkit-user-select: none;
+  box-shadow: 0 2px 5px rgb(20 8 36 / 0.4);
+}
+.card[data-c='coral'] { --c: #cd3d27; --deep: #a52d19; }
+.card[data-c='teal'] { --c: #0b8577; --deep: #075e54; }
+.card[data-c='violet'] { --c: #6a48cf; --deep: #46289e; }
+.card[data-c='amber'] { --c: #f0ac1c; --deep: #6d4700; color: #2a1a3e; }
+.card[data-c='wild'] { --c: #2a1a3e; --deep: #2a1a3e; background: conic-gradient(from 45deg, #0b8577 0 25%, #6a48cf 0 50%, #f0ac1c 0 75%, #cd3d27 0); }
+.card[data-side='light'][data-c='coral'] { background-image: radial-gradient(rgb(0 0 0 / 0.13) 18%, transparent 20%); background-size: 22% 15%; }
+.card[data-side='light'][data-c='teal'] { background-image: linear-gradient(rgb(0 0 0 / 0.12) 12%, transparent 13%), linear-gradient(90deg, rgb(0 0 0 / 0.12) 12%, transparent 13%); background-size: 24% 16%; }
+.card[data-side='light'][data-c='violet'] { background-image: repeating-linear-gradient(45deg, rgb(0 0 0 / 0.14) 0 4%, transparent 4% 12%); }
+.card[data-side='light'][data-c='amber'] { background-image: repeating-linear-gradient(-45deg, rgb(255 255 255 / 0.2) 0 7%, transparent 7% 14%); }
+/* The strip with the word on action and power cards. */
+.card .word { position: absolute; inset: auto 0 0; padding: 0.3em 0 0.35em; border-radius: 0 0 calc(var(--w) * 0.1) calc(var(--w) * 0.1); background: var(--deep); color: #fff; font-size: calc(var(--w) * 0.165); font-weight: 850; text-align: center; white-space: nowrap; }
+.card:not([data-class='number']) .shape { top: 45%; width: 66%; }
+.card:not([data-class='number']) .value { top: -5%; }
+.card[data-class='action'] .shape { filter: drop-shadow(0 calc(var(--w) * 0.035) 0 var(--deep)); }
+.card[data-class='power'] .word { background: #2a1a3e; }
+/* 6 and 9 look alike upside down. */
+.card .value.is-marked { text-decoration: underline; text-decoration-thickness: 0.09em; text-underline-offset: 0.08em; }
+.card .shape { position: absolute; width: 74%; top: 52%; left: 50%; translate: -50% -50%; fill: #fff; }
+.card .value { position: relative; top: 3%; color: var(--deep); font-size: calc(var(--w) * 0.4); letter-spacing: -0.04em; }
+.card .value svg { display: block; width: calc(var(--w) * 0.38); height: calc(var(--w) * 0.38); }
+.card .corner { position: absolute; top: 5%; left: 7%; display: flex; align-items: center; gap: 2px; font-size: calc(var(--w) * 0.24); }
+.card .corner svg { width: 0.95em; height: 0.95em; }
+.card .corner svg:last-child { width: 0.8em; height: 0.8em; fill: currentColor; }
+.card[data-c='wild'] .corner { padding: 2px 4px; border-radius: 5px; background: #2a1a3e; }
+/* The dark side: same colours and shapes, but the card itself turns to night. */
+.card[data-side='dark'] { border-color: var(--c); background: #170b28; color: #fff; }
+.card[data-side='dark'][data-c='wild'] { border-color: #fff; }
+.card[data-side='dark'] .shape { fill: var(--c); }
+.card[data-side='dark'][data-c='violet'] { --c: #9a80f5; }
+.card[data-side='dark'][data-c='teal'] { --c: #2fb8a6; }
+.card[data-side='dark'][data-c='coral'] { --c: #f2715c; }
+.card[data-side='dark'] .word { background: var(--c); color: #170b28; }
+.card[data-side='dark'][data-c='wild'] .word { background: #fff; }
+.card[data-side='dark'] .value { color: #170b28; }
+.card[data-side='dark'][data-c='wild'] .shape { fill: #fff; }
+
+.back, .ghost { border: 3px solid #fff; border-radius: 11px; background: #46289e linear-gradient(135deg, transparent 46%, #f0ac1c 46% 54%, transparent 54%); box-shadow: 0 2px 5px rgb(20 8 36 / 0.4); }
+.ghost { position: fixed; z-index: 24; width: 52px; height: 77px; pointer-events: none; }
+
+/* Power Up: a corner in the second colour, or a bolt that recharges. Bluff: a mask. All on the left edge, which still shows when cards overlap. */
+.card .second { position: absolute; left: 0; bottom: 0; display: grid; place-items: end start; width: 48%; aspect-ratio: 1; padding: 4%; border-radius: 0 0 0 calc(var(--w) * 0.1); background: linear-gradient(45deg, var(--second) 45%, #fff 45% 50%, transparent 50%); }
+.card .second[data-c='coral'] { --second: #cd3d27; } .card .second[data-c='teal'] { --second: #0b8577; } .card .second[data-c='violet'] { --second: #6a48cf; }
+.card .second[data-c='amber'] { --second: #f0ac1c; color: #2a1a3e; } .card .second[data-c='wild'] { --second: #2a1a3e; color: #ffd98a; }
+.card .second svg { display: block; width: calc(var(--w) * 0.2); height: calc(var(--w) * 0.2); fill: currentColor; }
+.card[data-x]:not([data-class='number']) .word { left: 24%; border-radius: 0 0 calc(var(--w) * 0.1); }
+.card .charge, .card .mask { position: absolute; bottom: 3%; left: 4%; display: grid; place-items: center; width: calc(var(--w) * 0.3); height: calc(var(--w) * 0.3); border-radius: 50%; background: #2a1a3e; color: #ffd98a; }
+.card:not([data-class='number']) .mask { bottom: 19%; }
+.card .charge svg, .card .mask svg { width: 72%; height: 72%; } .card .charge svg { fill: currentColor; }
+.card .mask { color: #fff; }

@@ -1,0 +1,57 @@
+/* The short scene each action card plays. Everything rests in its final look, so with motion off it is a still picture. */
+.moment-layer { position: absolute; inset: 0; z-index: 25; pointer-events: none; overflow: hidden; }
+.moment { position: absolute; top: 40%; left: 50%; translate: -50% -50%; display: grid; justify-items: center; width: max-content; max-width: 92%; color: var(--on); }
+.moment-layer [data-tone='coral'] { --tone: #c23a24; --on: #fff; } .moment-layer [data-tone='teal'] { --tone: #0b8577; --on: #fff; }
+.moment-layer [data-tone='violet'] { --tone: #6a48cf; --on: #fff; } .moment-layer [data-tone='amber'] { --tone: #f0ac1c; --on: #2a1a3e; }
+.moment-layer [data-tone='wild'] { --tone: #2a1a3e; --on: #fff; }
+
+.moment-text { position: relative; rotate: -3deg; display: grid; justify-items: center; padding: 10px 24px 12px; border: 4px solid #fff; border-radius: 22px; background: var(--tone); text-align: center; animation: slam 0.24s cubic-bezier(.2, .9, .3, 1.3); }
+.moment-text strong { font-size: clamp(1.7rem, 8vw, 2.5rem); font-weight: 900; line-height: 1.05; }
+.moment-text span { font-weight: 750; }
+.moment[data-tier='2'] .moment-text strong { font-size: clamp(2.1rem, 10vw, 3.2rem); }
+.moment[data-tier='3'] .moment-text strong { font-size: clamp(2.2rem, 10.5vw, 4.2rem); }
+@keyframes slam { from { scale: 1.7; opacity: 0; } }
+
+/* The scene sits behind the words and peeks out above them. */
+.scene { position: relative; display: flex; justify-content: center; align-items: end; width: 200px; height: 84px; margin-bottom: -16px; }
+.scene .back { width: 46px; height: 68px; border-radius: 8px; }
+.stamp, .turnaround, .dash, .drop, .coin { display: grid; place-items: center; }
+.stamp, .turnaround, .moment[data-kind='wildcolor'] .drop { width: 84px; height: 84px; border: 4px solid #fff; border-radius: 50%; background: var(--tone); }
+.scene svg { display: block; width: 56px; height: 56px; }
+
+.fan { position: relative; width: 46px; height: 74px; }
+.fan .back { position: absolute; bottom: 4px; left: 0; transform-origin: 50% 130%; transform: rotate(calc((var(--i) - (var(--n) - 1) / 2) * 13deg)); animation: fan 0.3s calc(var(--i) * 45ms) cubic-bezier(.2, .9, .3, 1.3) backwards; }
+@keyframes fan { from { transform: translateY(70px) rotate(0); opacity: 0; } }
+.moment[data-kind='haul'] .fan .back { animation-name: rain; }
+@keyframes rain { from { transform: translateY(-160px) rotate(30deg); opacity: 0; } }
+
+.stamp { rotate: -8deg; animation: stamp 0.26s cubic-bezier(.3, 0, .4, 1.4); }
+@keyframes stamp { from { scale: 2.6; rotate: 40deg; opacity: 0; } }
+.turnaround { animation: turnaround 0.6s cubic-bezier(.3, 0, .3, 1.2); }
+@keyframes turnaround { from { rotate: -360deg; scale: 0.6; } }
+.dash { margin: 0 -7px 8px; color: #fff; animation: dash 0.3s calc(var(--i) * 80ms) ease-out backwards; }
+@keyframes dash { from { transform: translateX(-90px); opacity: 0; } }
+.petal { position: absolute; bottom: 8px; left: calc(50% - 26px); transform: rotate(calc((var(--i) - 1.5) * 42deg)) translateY(-26px); animation: petal 0.45s cubic-bezier(.2, .9, .3, 1.3) backwards; }
+.petal svg, .drop[data-c] svg { width: 52px; height: 52px; stroke: #fff; stroke-width: 8; overflow: visible; }
+@keyframes petal { from { transform: rotate(calc((var(--i) - 1.5) * 42deg - 300deg)) translateY(0) scale(0.3); } }
+.drop { animation: drop 0.4s cubic-bezier(.3, 0, .4, 1.4); }
+.drop[data-c] svg { width: 84px; height: 84px; }
+@keyframes drop { from { transform: translateY(-150px); opacity: 0; } }
+.coin { animation: coin 0.6s ease-out; }
+@keyframes coin { from { transform: perspective(500px) rotateY(540deg); } }
+.cross { position: absolute; left: calc(50% - 74px); animation: cross 0.5s ease-in-out; }
+.cross.is-back { left: calc(50% + 28px); --go: -102px; }
+@keyframes cross { from { transform: translateX(var(--go, 102px)); } }
+.cross .back { animation: none; }
+.orbit { position: relative; width: 84px; height: 84px; animation: turnaround 0.8s ease-in-out; }
+.orbit .back { position: absolute; top: 25px; left: 30px; width: 24px; height: 35px; border-width: 2px; border-radius: 5px; transform: rotate(calc(var(--i) * 90deg)) translateY(-30px) rotate(90deg); }
+
+/* A ripple of colour across the table. Invisible at rest. */
+.wash { position: absolute; top: 40%; left: 50%; width: 100vmax; height: 100vmax; margin: -50vmax 0 0 -50vmax; border-radius: 50%; background: var(--tone); opacity: 0; animation: wash 0.7s ease-out; }
+@keyframes wash { from { transform: scale(0.1); opacity: 0.75; } to { transform: scale(1.5); opacity: 0; } }
+
+.is-hit .player-face, .is-hit > svg { animation: hit 0.4s ease-in-out; }
+@keyframes hit { 20%, 60% { transform: translateX(-5px) rotate(-8deg); } 40%, 80% { transform: translateX(5px) rotate(8deg); } }
+
+/* Short windows, such as a phone on its side. */
+@media (max-height: 500px) { .moment { scale: 0.72; } }

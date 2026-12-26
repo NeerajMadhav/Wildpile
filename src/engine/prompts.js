@@ -1,0 +1,186 @@
+/**
+ * Truths and dares for the Truth or Dare style, and the fair way to pick one.
+ * Written for friends of about 16 to 45, with an Indian touch: family, crushes, weddings, films, chai-time gossip.
+ * The spice is drama and secrets. Because teenagers play too: nothing sexual, no drinking, nothing risky, no spending.
+ * No jokes about religion, caste, region or one gender. Everything works in one room and on a call.
+ * To add one, add a line; test/engine/twists.test.js checks length, doubles and how many there are.
+ * Only the server loads this file, so the list never makes the page heavier and nobody can read ahead.
+ */
+import { pick } from './random.js';
+
+export const TRUTHS = [
+  'What is the biggest lie you told at home to go out with friends?',
+  'Whose chats would you delete first if your parents asked for your phone right now?',
+  'Who was your school or tuition crush, and how did you try to impress them?',
+  'Which contact is saved in your phone under a fake name, and why?',
+  'What did you tell your family your marks were, and what were they really?',
+  'Whose “last seen” have you checked the most?',
+  'Who at this table would run away from their own wedding?',
+  'What is the longest message you typed, read ten times and never sent?',
+  'Which relative do you hide from at weddings, and why?',
+  'Have you ever gone to a wedding only for the food? Whose was it?',
+  'What is the most filmi thing you have ever done for a crush?',
+  'Which friend here would you never introduce to your parents?',
+  'What is one thing your family still doesn’t know about your college or school days?',
+  'Who here owes you money, and have you given up on it?',
+  'What gift did your family receive and pass on to someone else?',
+  'Which “I’m on my way” was your biggest lie? Where were you really?',
+  'What did your parents compare you with someone else’s child about the most?',
+  'Who is the “Sharma ji’s kid” of this table, and who is the family’s headache?',
+  'What is the worst thing you did and let your sibling or cousin take the blame for?',
+  'Which screenshot in your phone could start a war?',
+  'Have you ever posted a status meant for just one person? Did they get it?',
+  'What would your honest marriage profile say in one line?',
+  'Who here would fall for a scam call first?',
+  'What is the cheapest thing you ever did to save money?',
+  'Which family WhatsApp group have you muted, and what finally made you do it?',
+  'Have you ever stalked someone’s profile and liked an old photo by mistake? Whose?',
+  'What was your most embarrassing moment in front of a crush?',
+  'What did you do with the money you were given for something else?',
+  'Which song makes you feel like the hero of a sad film on a bus window seat?',
+  'Who at this table deserves an award for overacting, and what is the proof?',
+  'What excuse for missing work, college or school have you used far too often?',
+  'Which old photo of you should never reach this group?',
+  'What is the most dangerous thing you ever said to your mum in anger, and what flew at you?',
+  'What have you broken at home and quietly put back as if nothing happened?',
+  'Who here is sweet to your face but surely gossips about you later?',
+  'What is the last gossip you promised not to tell anyone, and then told someone?',
+  'Which person in this group did you dislike when you first met?',
+  'What is the worst food you praised because the cook was watching you eat?',
+  'Have you ever cried over someone you now find completely ordinary?',
+  'What is the pettiest reason you stopped talking to a friend?',
+  'If your ex or old crush messaged “hi” right now, what would you really reply?',
+  'Who here will be the strictest parent, and who will be the one kids can fool?',
+  'What did you copy in an exam, and how did you nearly get caught?',
+  'How many days old was the oldest thing you wore again without washing?',
+  'What is the most you ever spent to impress people who didn’t even notice?',
+  'Which auto, taxi or shop argument are you still angry about?',
+  'What is one habit of yours that will shock whoever marries or lives with you?',
+  'Which friend’s partner or crush did you never approve of? You may skip the name.',
+  'What is the silliest thing you ever asked the internet because you were too shy to ask a person?',
+  'What is the worst advice you gave a friend that they really followed?',
+  'Which family function drama do you still enjoy retelling?',
+  'Who in this group would you choose to lie to your parents for you?',
+  'What is your most shameless “I forgot my wallet” moment?',
+  'What nickname do they call you at home that nobody here knows?',
+  'Which teacher or boss did you imitate, and were you ever caught?',
+  'What is the biggest thing you said “yes” to only because you couldn’t say “no”?',
+  'Whose success made you smile outside and burn a little inside?',
+  'What did you believe about love at sixteen that makes you laugh now?',
+  'What is the longest you pretended to be asleep, and who were you avoiding?',
+  'Which three people know enough about you to ruin your life?',
+  'What is the most awkward thing a relative ever asked you in front of everyone?',
+  'If this group had a reality show, who would be thrown out first, and why?',
+  'What is the silliest fight you had over the last piece of food?',
+  'Which message did you send to exactly the person it was about?',
+  'What is the biggest “log kya kahenge” thing you secretly want to do?',
+  'When did you last act busy on your phone to avoid talking to someone?',
+  'Which compliment have you remembered for years, and who said it?',
+  'What is one thing you want to say sorry for to someone at this table?',
+  'Who here do you trust with your biggest secret, and who would leak it by dinner?',
+  'What did you do on a day you told everyone you were “studying” or “working”?',
+  'What was your worst haircut or fashion phase, and who still has the photos?',
+  'Which rule do your parents think you follow even today?',
+  'What is the real reason your last crush, date or love story didn’t work out?',
+  'What is one thing your parents did that you only understood when you grew up?',
+  'If everyone here could hear your thoughts from the last hour, what would embarrass you?',
+];
+
+export const DARES = [
+  'Propose to the person on your left with full filmi drama, using any object as the ring.',
+  'Say “pass the water” like the most emotional scene of a three-hour film.',
+  'Be a nosy aunty or uncle and ask someone here about their marks, salary and marriage.',
+  'Do a slow-motion hero entry. The table must make the background music.',
+  'Bargain with someone here to buy their own phone from them for fifty rupees.',
+  'Dance to a wedding song for twenty seconds as if the video will be shown for years.',
+  'Give a thirty-second voice-over introducing someone here as the villain of the story.',
+  'Send “I know what you did” to a close friend, wait one minute, then say it was a dare.',
+  'Act out a famous film scene without words until somebody guesses the film.',
+  'Narrate the next player’s turn like an excited cricket commentator in the last over.',
+  'Be a railway station announcer and announce that someone here is running late, as usual.',
+  'Do your mum or dad finding out your exam marks. Include the famous dialogue.',
+  'Sing any love song to the pile of cards as if it is leaving you forever.',
+  'Sell someone at this table as the perfect match for marriage in thirty seconds.',
+  'Speak like a dramatic TV serial, turning to three imaginary cameras, until your next turn.',
+  'Do the snake dance for ten seconds. Someone else must play the snake charmer.',
+  'Let the table choose your ringtone. Keep it until tomorrow.',
+  'Show the last photo in your gallery and tell the most dramatic story about it.',
+  'Read your last sent message like breaking news, repeating every line louder.',
+  'Call out like a street vendor and sell the shoes of the person on your right.',
+  'Imitate someone at this table until everyone guesses who it is.',
+  'Give a tearful award speech and thank three people here for ruining your sleep.',
+  'Be an auto driver who refuses every place the table wants to go. Give a new reason each time.',
+  'Do the hook step of any song. Everyone who recognises it must join in.',
+  'Explain to an imaginary parent why you came home at two in the morning.',
+  'Say the most famous film dialogue you know in the voice of a small child.',
+  'Give someone here a full “beta, in our time…” lecture for thirty seconds.',
+  'Send a voice note to a friend singing happy birthday, even if it isn’t their birthday.',
+  'Let the person on your left write your status. Keep it up for ten minutes.',
+  'Do a tea-tasting review of plain water like a very serious judge.',
+  'Fake cry until someone here laughs. You have thirty seconds.',
+  'Be the goodbye at the door that never ends. Say bye five times and start a new topic each time.',
+  'Dance only with your face for fifteen seconds. The table picks the song.',
+  'Do your best “phone call with a relative who can’t hear you” for thirty seconds.',
+  'Answer everything with a film song line until your next turn.',
+  'Tell the table your day as a sad song, with full expressions.',
+  'Apologise to the person you hit with the most cards tonight, on your knees and in tears.',
+  'Act as the class monitor and write down names. Tell everyone their crime.',
+  'Try to sell this game to a customer who keeps saying “too expensive”. The table is the customer.',
+  'Pose for a wedding album with an invisible partner. Give three different poses.',
+  'Copy everything the person on your right does until your next turn.',
+  'Tell one funny story about someone here that they hoped you forgot.',
+  'Say five things you would never dare to say to your boss or teacher, in their style.',
+  'Be a fitness trainer and make everyone do five squats with you.',
+  'Give everyone at this table a film title that describes their love life.',
+  'Predict everyone’s next year like a palm reader who has seen terrible things.',
+  'Talk in your mother tongue’s most dramatic style until your next turn.',
+  'Do a thirty-second roast of yourself. It has to be funnier than anything the table could say.',
+  'Message someone in your family “I love you” and read out the reply when it comes.',
+  'Be a flight attendant and give the safety announcement for this room.',
+  'Play a judge on a talent show and reject someone here for breathing off-key.',
+  'Let the table give you a new name. Answer only to it for the rest of the round.',
+  'Perform a ten-second romantic rain scene. The table must be the rain.',
+  'Name everyone’s most annoying habit in one breath, with love.',
+  'Do a cooking show for instant noodles as if it is a royal family recipe.',
+  'Keep a straight face for thirty seconds while everyone tries to make you laugh. No touching.',
+  'Be customer care and keep the person on your left “on hold”, with music, for thirty seconds.',
+  'Walk like a model, a boss, and someone whose slipper just broke.',
+  'Reveal your most-used emoji, then act it out until your next turn.',
+  'Give a speech as the new prime minister of this table. Make three impossible promises.',
+  'Speak very politely, and insult nobody, until your next turn. Say “ji” to everyone.',
+  'Open an imaginary gift you already have four of at home, and fake your happiness.',
+  'Show your best dance step, then teach it to the whole table.',
+  'Recreate your worst school photo or ID card face and hold it for ten seconds.',
+  'Make up a rhyming couplet about the person on your left. Everyone must say “wah wah”.',
+  'Be the ghost of this house and complain about the people who live here.',
+  'Do a mic test, “hello, check, one two”, then sing one full chorus.',
+  'Tell the person you have known longest here what you really like about them. No jokes.',
+  'Argue like a lawyer in a film court scene that the last samosa belongs to you.',
+  'Do the cricket umpire’s signals for six, out and wide, then use one to judge each player.',
+  'Act as a guest who says “no, no, I’m full” while eating everything.',
+  'Talk only in whispers, like you are gossiping about the neighbours, until your next turn.',
+  'Choose a hero, a villain and a comedian from this table, and defend each choice.',
+  'Laugh like a film villain for ten seconds, then reveal your evil plan for this game.',
+  'Lead the table in one song that everybody here knows. Nobody may stay silent.',
+];
+
+const BUILT_IN = { truth: TRUTHS, dare: DARES };
+export const MAX_OWN_PROMPTS = 3; // Of each kind, for each player.
+export const PROMPT_LENGTH = 120;
+
+/**
+ * Picks one that hasn't come up at this table yet. While the players' own ones last, each pick is a coin toss between
+ * those and the built-in list, so what friends wrote really does turn up. Nobody gets the one they wrote themselves.
+ * Changes `state.usedPrompts`.
+ */
+export function pickPrompt(state, kind, playerId, rng) {
+  const own = (state.prompts?.[kind] ?? []).filter((prompt) => prompt.by !== playerId).map((prompt) => ({ id: `${kind}:own:${prompt.text}`, text: prompt.text }));
+  const builtIn = BUILT_IN[kind].map((text, i) => ({ id: `${kind}:${i}`, text }));
+  state.usedPrompts ??= [];
+  const isNew = ({ id }) => !state.usedPrompts.includes(id);
+  if (![...own, ...builtIn].some(isNew)) state.usedPrompts = state.usedPrompts.filter((id) => !id.startsWith(`${kind}:`));
+  const pools = [own.filter(isNew), builtIn.filter(isNew)].filter((pool) => pool.length);
+  const chosen = pick(pick(pools, rng), rng);
+  state.usedPrompts.push(chosen.id);
+  return chosen.text;
+}

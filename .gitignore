@@ -1,0 +1,11 @@
+node_modules/
+.next/
+.next-export/
+.next-server/
+out/
+dist/
+.data/
+test-results/
+playwright-report/
+.env*
+*.log
