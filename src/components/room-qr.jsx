@@ -55,9 +55,9 @@ export function Invite({ code }) {
 
   return (
     <>
-      {isUnreachable ? <p className="error">This computer isn’t on a network yet. Join a Wi-Fi or a phone’s hotspot first.</p> : <QrPicture text={link} label={`QR code to join table ${code}`} />}
-      <p className="center">Or open <strong>{origin.replace(/^https?:\/\//, '')}</strong><br />and enter <strong className="code">{code}</strong></p>
-      <button type="button" className="button" onClick={share}>Share the link</button>
+      {isUnreachable ? <p className="error">No network found yet. Turn on your hotspot or join a Wi-Fi, and the code appears here. Hotspot already on? On a friend’s phone, open the details of that Wi-Fi: the address called “Gateway” or “Router”, followed by :{location.port}, opens the game.</p> : <QrPicture text={link} label={`QR code to join table ${code}`} />}
+      <p className="center">{isUnreachable ? 'Table code: ' : <>Or open <strong>{origin.replace(/^https?:\/\//, '')}</strong><br />and enter </>}<strong className="code">{code}</strong></p>
+      {!isUnreachable && <button type="button" className="button" onClick={share}>Share the link</button>}
 
       {isHost && addresses.length > 1 && (
         <label className="field">Network your friends are on
@@ -85,7 +85,7 @@ export function Invite({ code }) {
             <li>On the host’s Windows computer, allow Wildpile (Node.js) on <strong>private networks</strong> when the firewall asks.</li>
             <li>Guest and office Wi-Fi often keep devices apart. Use a phone’s hotspot instead.</li>
             <li>A hotspot only takes a few devices. For big groups, use a Wi-Fi router; it doesn’t need internet.</li>
-            <li>Keep the host computer plugged in and awake.</li>
+            <li>Keep the host computer or phone plugged in and awake.</li>
           </ul>
         </details>
       )}

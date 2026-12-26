@@ -36,6 +36,22 @@ export function listAddresses(interfaces = readInterfaces()) {
     .sort((a, b) => Number(b.likely) - Number(a.likely) || Number(REAL_WIFI.test(b.name)) - Number(REAL_WIFI.test(a.name)));
 }
 
+/** What the window says at the start: "localhost" only works on the host itself, so friends need another address. */
+export function nearbyMessage(port, addresses = listAddresses()) {
+  const likely = addresses.filter((a) => a.likely);
+  const links = (likely.length ? likely : addresses).map((a) => `http://${a.address}:${port}`);
+  return [
+    'Wildpile is running.',
+    '',
+    'You, on this device:',
+    `  http://localhost:${port}`,
+    '',
+    ...(links.length
+      ? [`Friends on the same Wi-Fi or hotspot${links.length > 1 ? ' (try the next if one fails)' : ''}:`, ...links.map((link) => `  ${link}`), '', 'Easier: tap Play, then Invite friends, and let them scan the QR code.']
+      : ['Friends can’t join yet: turn on your hotspot or Wi-Fi.', 'Then tap Play and Invite friends to see their address.']),
+  ].map((line) => `  ${line}`.trimEnd()).join('\n');
+}
+
 /** Who is asking. A forwarded address is only believed behind our own proxy; otherwise anyone could invent one to dodge the limits. */
 export function addressOf(req, config) {
   const forwarded = config.trustProxy && req.headers['x-forwarded-for']?.split(',').at(-1)?.trim();

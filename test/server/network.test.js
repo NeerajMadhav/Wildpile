@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { get } from 'node:http';
 import test from 'node:test';
-import { listAddresses, readIfconfig } from '../../src/server/network.js';
+import { listAddresses, nearbyMessage, readIfconfig } from '../../src/server/network.js';
 import { wifiText } from '../../src/client/wifi.js';
 import { startServer } from '../helpers/phone.js';
 
@@ -26,6 +26,13 @@ test('a phone that hosts offers its hotspot before its mobile data', () => {
   const read = readIfconfig('Warning: cannot open /proc/net/dev (Permission denied). Limited output.\nlo: flags=73<UP>  mtu 65536\n        inet 127.0.0.1  netmask 255.0.0.0\nwlan0: flags=4163<UP>  mtu 1500\n        inet 192.168.1.7  netmask 255.255.255.0  broadcast 192.168.1.255\n');
   assert.deepEqual(listAddresses(read).map((a) => a.address), ['192.168.1.7']);
   assert.deepEqual(readIfconfig(''), {});
+});
+
+test('the start message gives friends a real address, never localhost', () => {
+  const lines = nearbyMessage(4321, [{ address: '192.168.43.1', likely: true }, { address: '10.20.30.40', likely: false }]);
+  assert.match(lines, /Friends on the same Wi-Fi or hotspot:\n {4}http:\/\/192\.168\.43\.1:4321/);
+  assert.doesNotMatch(lines, /10\.20\.30\.40/, 'mobile data is no use to friends');
+  assert.match(nearbyMessage(4321, []), /turn on your hotspot/);
 });
 
 test('the host computer can read its addresses', async (t) => {

@@ -8,6 +8,7 @@ import { createApp, listen } from './src/server/app.js';
 import { readConfig } from './src/server/config.js';
 import { attachLive } from './src/server/live.js';
 import { log } from './src/server/log.js';
+import { nearbyMessage } from './src/server/network.js';
 import { findCloudflared, openTunnelPatiently, waitUntilReachable } from './src/server/tunnel.js';
 
 const args = process.argv.slice(2);
@@ -63,7 +64,7 @@ try {
   process.once('SIGINT', stop);
   process.once('SIGTERM', stop);
 
-  const address = share?.url ?? `http://localhost:${port}`;
+  const address = config.publicOrigin ?? `http://localhost:${port}`;
   if (share) {
     share.closed.then(() => {
       console.error('\n  The internet link closed. Close this window and start again to get a new address.\n');
@@ -71,7 +72,7 @@ try {
     if (!(await waitUntilReachable(share.url))) console.log('  The address is slow to start. If the page doesn’t load, wait a minute and refresh.');
     console.log('\n  Everyone, including you, plays at this address. Anyone who has it can join in, so share it only with friends.');
   }
-  console.log(`\n  Wildpile is running. Open ${address}\n`);
+  console.log(config.online ? `\n  Wildpile is running. Open ${address}\n` : `\n${nearbyMessage(port)}\n`);
   if (wantsPage) openPage(address);
 } catch (error) {
   share?.stop();

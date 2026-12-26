@@ -327,7 +327,7 @@ The person who opens the table leads it. The crown shows who it is.
 
 - 15 players in a round, and 40 people at a table including those watching.
 - The host must stay on. Without it, the game pauses.
-- Hosting from an Android phone and from Render were rehearsed on a computer, but not yet tried on a real phone or on Render itself.
+- Hosting from an Android phone works on a real phone over the internet. Hosting for friends on its own hotspot, and hosting on Render, still need a real try.
 - There are no computer players: you need at least two people.
 - There is no Android or iPhone app. The game runs in the browser.
 - The interface is in English.

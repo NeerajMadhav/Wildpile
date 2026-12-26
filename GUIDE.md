@@ -298,6 +298,8 @@ Online play on that PC still needs `cloudflared`; the launcher offers to install
 |---|---|
 | Termux says "Process completed (signal 9)" | Android closed it to save memory. Close other apps, set Termux's battery use to unrestricted, and type `wildpile` again |
 | The line for Termux shows an error | Check the internet and paste it again. Use Termux from F-Droid, not Google Play |
+| Friends open `localhost` and nothing happens | `localhost` only works on the host. Friends use the QR code, or the address under **Friends** in the host's window |
+| The host phone finds no network, but its hotspot is on | On a friend's phone, open the details of that Wi-Fi. Add `:4321` to the address called **Gateway** or **Router** and open it, such as `192.168.43.1:4321` |
 | Phones can't open the page | Use the same Wi-Fi as the host. Allow Node.js on **private networks** in Windows Firewall |
 | It still doesn't load on a phone | Turn mobile data off. If the phone says the Wi-Fi has no internet, choose to stay connected |
 | It fails on guest, school or office Wi-Fi | These often keep devices apart. Use a phone hotspot |

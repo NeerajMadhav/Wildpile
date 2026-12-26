@@ -32,8 +32,8 @@ The first start needs the internet and takes a few minutes. After that, playing 
    ```
 
 3. Turn on your hotspot and let your friends connect to it.
-4. Type `wildpile`, press Enter, and choose **1**. The game opens in your browser.
-5. Tap **Play**, then **Invite friends**. They scan the QR code.
+4. Type `wildpile`, press Enter, and choose **1**. The game opens in your browser at `localhost`, which only works on your phone.
+5. Tap **Play**, then **Invite friends**. They scan the QR code, or type the friends' address shown in Termux.
 
 Next time, start at step 3. No internet is needed then.
 
